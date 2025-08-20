@@ -1,75 +1,110 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import { Image, ScrollView, Text, TouchableOpacity, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+import PotsItem from "@/components/PotsItem";
+import StatCard from "@/components/StatCard";
+import { images } from "@/constants";
+import CaretRight from "../../assets/images/icon-caret-right.svg";
+import Pot from "../../assets/images/icon-pot.svg";
 
-export default function HomeScreen() {
+export default function Index() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <SafeAreaView className="flex-1 px-4 py-6 bg-Beige-100">
+      <ScrollView>
+        <View className="flex-1 gap-3 mb-8">
+          <Text className="text-xl font-bold">Overview</Text>
+
+          <StatCard
+            label="Current Balance"
+            value="$4834.25"
+            bgClass="bg-gray-900"
+            textClass="text-white"
+            valueClass="text-white"
+          />
+
+          <StatCard label="Income" value="$3814.25" />
+
+          <StatCard label="Expenses" value="$1700.50" />
+        </View>
+
+        <View className="flex gap-6">
+          {/* pots */}
+          <View className="flex-1 bg-white px-5 py-6 gap-5 rounded-xl">
+            <View className="flex-row justify-between">
+              <Text className="text-2xl font-bold">Pots</Text>
+              <TouchableOpacity
+                onPress={() => {}}
+                className="flex-row items-center gap-2"
+              >
+                <Text>See Details</Text>
+                <CaretRight />
+              </TouchableOpacity>
+            </View>
+            <View>
+              <View className="flex-row items-center gap-4 p-4 mb-5 bg-Beige-100">
+                <Pot />
+                <View className="">
+                  <Text>Total Saved</Text>
+                  <Text className="text-3xl font-bold">$850</Text>
+                </View>
+              </View>
+              <View className="flex-row flex-wrap gap-4">
+                <PotsItem title="Savings" value="$159" color="Green" />
+                <PotsItem title="Gift" value="$40" color="Cyan" />
+                <PotsItem title="Concert Ticket" value="$110" color="Navy" />
+                <PotsItem title="New Laptop" value="$10" color="Yellow" />
+              </View>
+            </View>
+          </View>
+
+          {/* transactions */}
+          <View className="flex-1 bg-white px-5 py-6 gap-5 rounded-xl">
+            <View className="flex-row justify-between">
+              <Text className="text-2xl font-bold">Transactions</Text>
+              <TouchableOpacity
+                onPress={() => {}}
+                className="flex-row items-center gap-2"
+              >
+                <Text>View All</Text>
+                <CaretRight />
+              </TouchableOpacity>
+            </View>
+            <View>
+              <View>
+                <Image source={images.emma} />
+              </View>
+            </View>
+          </View>
+
+          {/* budgets */}
+          <View className="flex-1 bg-white px-5 py-6 gap-5 rounded-xl">
+            <View className="flex-row justify-between">
+              <Text className="text-2xl font-bold">Budgets</Text>
+              <TouchableOpacity
+                onPress={() => {}}
+                className="flex-row items-center gap-2"
+              >
+                <Text>See Details</Text>
+                <CaretRight />
+              </TouchableOpacity>
+            </View>
+          </View>
+
+          {/* budgets */}
+          <View className="flex-1 bg-white px-5 py-6 gap-5 rounded-xl">
+            <View className="flex-row justify-between">
+              <Text className="text-2xl font-bold">Recurring Bills</Text>
+              <TouchableOpacity
+                onPress={() => {}}
+                className="flex-row items-center gap-2"
+              >
+                <Text>See Details</Text>
+                <CaretRight />
+              </TouchableOpacity>
+            </View>
+          </View>
+        </View>
+      </ScrollView>
+    </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
