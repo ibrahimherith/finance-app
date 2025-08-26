@@ -1,13 +1,15 @@
 import cn from "clsx";
-import { Tabs } from "expo-router";
-import React from "react";
-
+import { Redirect, Tabs } from "expo-router";
+import { onAuthStateChanged } from "firebase/auth";
+import React, { useEffect, useState } from "react";
 import { View } from "react-native";
+
 import NavBudgets from "../../assets/images/icon-nav-budgets.svg";
 import NavOverview from "../../assets/images/icon-nav-overview.svg";
 import NavPots from "../../assets/images/icon-nav-pots.svg";
 import NavBills from "../../assets/images/icon-nav-recurring-bills.svg";
 import NavTransactions from "../../assets/images/icon-nav-transactions.svg";
+import { auth } from "../../lib/firebaseConfig";
 
 const TabBarIcon = ({ focused, children }: TabBarIconProps) => (
   <View
@@ -22,6 +24,20 @@ const TabBarIcon = ({ focused, children }: TabBarIconProps) => (
 );
 
 const TabsLayout = () => {
+  const [isAuthenticated, setIsAuthenticated] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      setIsAuthenticated(!!user);
+    });
+
+    return () => unsubscribe();
+  }, []);
+
+  if (isAuthenticated === null) return null;
+
+  if (!isAuthenticated) return <Redirect href="/sign-in" />;
+
   return (
     <Tabs
       screenOptions={{

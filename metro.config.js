@@ -13,5 +13,8 @@ config.resolver.assetExts = config.resolver.assetExts.filter(
 );
 config.resolver.sourceExts.push("svg");
 
+config.resolver.sourceExts.push("cjs");
+config.resolver.unstable_enablePackageExports = false;
+
 // Wrap with NativeWind
 module.exports = withNativeWind(config, { input: "./app/global.css" });
